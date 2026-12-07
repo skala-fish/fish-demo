@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>냥붕 — 고양이 마을 붕어빵</title>
+    <link rel="icon" type="image/svg+xml" href="/fish-demo/favicon.svg" />
+    <!-- 로딩 화면: JS를 받기 전부터 보인다. 바탕은 처음 화면 키 아트의 하늘색, 로고는 public/assets/ui/logo.webp(scripts/build-ui-art.mjs) -->
+    <!-- 로딩 실패 표시: JS 묶음을 못 받거나(404), 시작하다 오류가 나거나(WebGL 등),
+         30초 동안 진행이 없으면 같은 글을 띄운다. 게임 JS가 뜨기 전에도 돌아야 해서 여기에 둔다 -->
+    <script>
+      (function () {
+        var message = "불러오지 못했어요. 새로 고침해 주세요";
+        // 영어판(src/content/lang.ts와 같은 차례: ?lang=, 저장한 값, 운영체제 언어)이면 게임 JS가 뜨기 전 글도 영어로
+        var english = (function () {
+          try {
+            var q = new URLSearchParams(location.search).get("lang");
+            if (q === "ko" || q === "en") return q === "en";
+            var saved = localStorage.getItem("ovenfish.lang.v1");
+            if (saved === "ko" || saved === "en") return saved === "en";
+          } catch (e) {}
+          var os = (navigator.languages && navigator.languages[0]) || navigator.language || "ko";
+          return os.toLowerCase().indexOf("ko") !== 0;
+        })();
+        if (english) {
+          message = "Couldn't load the game. Please refresh";
+          document.documentElement.lang = "en";
+          document.title = "Nyangbung: Cat Village Fish Buns";
+          document.addEventListener("DOMContentLoaded", function () {
+            var note = document.getElementById("loading-note");
+            if (note) note.textContent = "Loading Cat Village";
+            var logo = document.querySelector("#loading img");
+            if (logo) logo.setAttribute("alt", "Nyangbung");
+          });
+        }
+        var stallMs = 30000;
+        var done = false;
+        function ready() {
+          return !!document.body && document.body.dataset.ready === "true";
+        }
+        function fail() {
+          if (done || ready()) {
+            return;
+          }
+          var loading = document.getElementById("loading");
+          var note = document.getElementById("loading-note");
+          if (!loading || !note) {
+            document.addEventListener("DOMContentLoaded", fail);
+            return;
+          }
+          done = true;
+          loading.classList.add("failed");
+          note.textContent = message;
+        }
+        // 스크립트 파일을 못 받으면(버블되지 않으니 잡는 단계에서 본다)
+        window.addEventListener(
+          "error",
+          function (event) {
+            var target = event.target;
+            if (target && target.tagName === "SCRIPT") {
+              fail();
+            }
+          },
+          true,
+        );
+        // 시작하다 난 오류(준비 전까지만)
+        window.addEventListener("error", function (event) {
+          if (event.target === window || !event.target || !event.target.tagName) {
+            fail();
+          }
+        });
+        window.addEventListener("unhandledrejection", fail);
+        // 진행 글자가 30초 동안 그대로면
+        var last = "";
+        var since = Date.now();
+        var timer = setInterval(function () {
+          if (done || ready()) {
+            clearInterval(timer);
+            return;
+          }
+          var percent = document.getElementById("loading-percent");
+          var text = percent ? percent.textContent : "";
+          if (text !== last) {
+            last = text;
+            since = Date.now();
+          } else if (Date.now() - since > stallMs) {
+            clearInterval(timer);
+            fail();
+          }
+        }, 1000);
+      })();
+    </script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #1d2145;
+      }
+      html {
+        /* 두 번 누르기가 화면 확대가 되지 않게 */
+        touch-action: manipulation;
+      }
+      #loading {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        /* 처음 화면 키 아트의 하늘색(라벤더→분홍): 로고가 그 위에 그대로 이어진다 */
+        background: linear-gradient(180deg, #8f9fd6 0%, #b7a9d8 55%, #e3c3d6 100%);
+        color: #5a3418;
+        font-family: system-ui, -apple-system, sans-serif;
+        transition: opacity 0.3s ease-out;
+      }
+      #loading.done {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #loading .title {
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: 2px;
+      }
+      /* 로고 그림(public/assets/ui/logo.webp). 못 받으면 alt 글자가 보인다 */
+      #loading .logo {
+        display: block;
+        box-sizing: content-box;
+        width: min(300px, 62vw);
+        height: auto;
+        margin-bottom: 4px;
+      }
+      /* 불러오기 막대: 그림자, 둥근 모서리, 테두리 고리 없이 크림 띠 위에 호박색 몫 */
+      #loading .track {
+        width: min(260px, 70vw);
+        height: 10px;
+        background: rgba(255, 246, 230, 0.8);
+        overflow: hidden;
+      }
+      #loading-fill {
+        display: block;
+        width: 0;
+        height: 100%;
+        background: #e89a3c;
+        transition: width 0.2s ease-out;
+      }
+      #loading-percent {
+        font-size: 15px;
+        font-weight: 700;
+      }
+      #loading-note {
+        font-size: 13px;
+        opacity: 0.75;
+      }
+      #loading.failed #loading-note {
+        opacity: 1;
+        font-size: 15px;
+        font-weight: 700;
+      }
+    </style>
+    <script type="module" crossorigin src="/fish-demo/assets/index-D2dWw0De.js"></script>
+    <link rel="stylesheet" crossorigin href="/fish-demo/assets/index-BISJobpR.css">
+  </head>
+  <body>
+    <div id="loading" role="status" aria-live="polite">
+      <img class="logo title" src="/fish-demo/assets/ui/logo.webp" alt="냥붕" width="300" height="229" />
+      <div class="track"><i id="loading-fill"></i></div>
+      <div id="loading-percent">0%</div>
+      <div id="loading-note">고양이 마을을 불러오는 중</div>
+    </div>
+    <div id="app"></div>
+  </body>
+</html>
