@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>맵 편집기</title>
     <link rel="icon" type="image/svg+xml" href="/fish-demo/favicon.svg" />
-    <script type="module" crossorigin src="/fish-demo/assets/editor-Bq1LBACj.js"></script>
-    <link rel="modulepreload" crossorigin href="/fish-demo/assets/signals-YiXovgbw.js">
+    <script type="module" crossorigin src="/fish-demo/assets/editor-BzRhVhrF.js"></script>
+    <link rel="modulepreload" crossorigin href="/fish-demo/assets/editorLink-DAkfPQnh.js">
     <link rel="stylesheet" crossorigin href="/fish-demo/assets/editor-C_8EmCuK.css">
   </head>
   <body>
@@ -26,7 +26,7 @@
       </nav>
       <span id="dirty"></span>
       <span id="cursor"></span>
-      <button id="play" type="button">게임 열기</button>
+      <button id="play" type="button" title="게임 탭을 엽니다. G: 고른 것(없으면 마우스 자리)을 게임에서 보기">게임 열기</button>
     </header>
     <main>
       <div id="panes">
@@ -191,7 +191,7 @@
       </section>
       <section>
         <h2>조작</h2>
-        <p class="hint">Q 고르기(V도), W 옮기기, E 돌리기, R 크기<br />빈 곳 왼쪽 끌기: 사각형 안의 것 모두 고르기, Shift+누르기: 넣고 빼기, Ctrl+A: 보이는 것 모두, Esc: 풀기<br />W에서 고른 것을 끌면 옮기기(0.5 m 격자, Shift는 자유). 묶음은 함께<br />화살표: 0.5 m 밀기(Shift 5 m), . , : 돌리기, [ ]: 오브젝트 크기, Delete: 지우기<br />Ctrl+C / Ctrl+V: 복사·붙이기, Ctrl+Z: 되돌리기, Ctrl+S: 저장<br />휠: 마우스 자리로 확대<br />오른쪽 끌기, 스페이스+끌기: 화면 이동<br />3D에서 가운데 끌기, Alt+끌기: 돌려 보기<br />바닥 구역은 한 번 고른 뒤 끕니다.</p>
+        <p class="hint">Q 고르기(V도), W 옮기기, E 돌리기, R 크기<br />빈 곳 왼쪽 끌기: 사각형 안의 것 모두 고르기, Shift+누르기: 넣고 빼기, Ctrl+A: 보이는 것 모두, Esc: 풀기<br />W에서 고른 것을 끌면 옮기기(0.5 m 격자, Shift는 자유). 묶음은 함께<br />화살표: 0.5 m 밀기(Shift 5 m), . , : 돌리기, [ ]: 오브젝트 크기, Delete: 지우기<br />Ctrl+C / Ctrl+V: 복사·붙이기, Ctrl+Z: 되돌리기, Ctrl+S: 저장<br />F: 고른 것으로 화면 맞추기(없으면 마우스 자리로), G: 그 자리를 게임에서 보기(순간이동)<br />휠: 마우스 자리로 확대<br />오른쪽 끌기, 스페이스+끌기: 화면 이동<br />3D에서 가운데 끌기, Alt+끌기: 돌려 보기<br />바닥 구역은 한 번 고른 뒤 끕니다.</p>
       </section>
       <footer>
         <p id="warnings"></p>
