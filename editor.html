@@ -5,20 +5,21 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>맵 편집기</title>
     <link rel="icon" type="image/svg+xml" href="/fish-demo/favicon.svg" />
-    <script type="module" crossorigin src="/fish-demo/assets/editor-CL8bNUcL.js"></script>
-    <link rel="modulepreload" crossorigin href="/fish-demo/assets/editorLink-CJHNvKaa.js">
-    <link rel="stylesheet" crossorigin href="/fish-demo/assets/editor-C_8EmCuK.css">
+    <script type="module" crossorigin src="/fish-demo/assets/editor-BTpl3xGs.js"></script>
+    <link rel="modulepreload" crossorigin href="/fish-demo/assets/editorLink-aBEhHY-a.js">
+    <link rel="stylesheet" crossorigin href="/fish-demo/assets/editor-DRioW7VB.css">
   </head>
   <body>
     <header>
       <h1>맵 편집기</h1>
       <select id="title" aria-label="맵"></select>
       <nav id="modes" aria-label="도구">
-        <button type="button" data-mode="select" title="누르기와 끌기 사각형으로 고르기만 합니다(옮기지 않음)">Q 고르기</button>
-        <button type="button" data-mode="move" class="on" title="끌어서 옮깁니다">W 옮기기</button>
-        <button type="button" data-mode="rotate" title="끌어서 돌립니다">E 돌리기</button>
-        <button type="button" data-mode="scale" title="끌어서 크기를 바꿉니다">R 크기</button>
+        <button type="button" data-mode="select" title="손: 왼쪽 끌기는 화면 이동, 누르기는 고르기(물체는 건드리지 않음)">Q 손</button>
+        <button type="button" data-mode="move" class="on" title="옮기기: 화살표 X·Y·Z로 한 축, 색 면으로 두 축">W 옮기기</button>
+        <button type="button" data-mode="rotate" title="돌리기: 고리 X(rx)·Y(rot)·Z(rz)">E 돌리기</button>
+        <button type="button" data-mode="scale" title="크기: 축 끝 네모(sx·sy·sz), 가운데 네모(전체)">R 크기</button>
       </nav>
+      <button id="space" type="button" title="X: 기즈모 축을 Global(세계 축)과 Local(고른 오브젝트의 축) 사이에서 바꿉니다">X Global</button>
       <nav id="views" aria-label="화면">
         <button type="button" data-view="both" class="on">나란히</button>
         <button type="button" data-view="2d">2D</button>
@@ -43,22 +44,21 @@
         <div id="drawer"></div>
         <div id="drawerSplit" class="split"></div>
       </section>
-      <section>
-        <h2>고른 것</h2>
+      <section id="inspector">
+        <h2>속성</h2>
         <p id="none" class="hint">캔버스에서 고르면 여기에 값이 나옵니다.</p>
-        <div id="detail" hidden>
-          <dl>
-            <dt>종류</dt>
-            <dd id="type"></dd>
-            <dt>이름</dt>
-            <dd id="name"></dd>
-          </dl>
-          <label>x<input id="x" type="number" step="0.5" /></label>
-          <label>z<input id="z" type="number" step="0.5" /></label>
-          <label>w<input id="w" type="number" step="0.5" /></label>
-          <label>d<input id="d" type="number" step="0.5" /></label>
-          <label>rot<input id="rot" type="number" step="15" /></label>
-          <label id="scaleRow">크기<input id="scale" type="number" step="0.1" min="0.2" max="5" /></label>
+        <div id="insHead" class="ins-head" hidden>
+          <strong id="name"></strong>
+          <span id="type"></span>
+        </div>
+        <div id="transform" class="ins-part" hidden></div>
+        <div id="detail" class="ins-part" hidden>
+          <h3 id="kindTitle"></h3>
+          <dl id="facts" hidden></dl>
+          <div id="sizeRows">
+            <label>너비 w<input id="w" type="number" step="0.5" /></label>
+            <label>깊이 d<input id="d" type="number" step="0.5" /></label>
+          </div>
           <label id="kindRow">바닥<select id="zoneKind"></select></label>
           <label id="tierRow">등급<select id="lotTier"></select></label>
           <div id="signalRows" hidden>
@@ -72,17 +72,12 @@
           </div>
           <button id="delete" type="button">지우기</button>
         </div>
-        <div id="groupDetail" hidden>
-          <dl>
-            <dt>종류</dt>
-            <dd>묶음</dd>
-            <dt>개수</dt>
-            <dd id="groupCount"></dd>
-          </dl>
+        <div id="groupDetail" class="ins-part" hidden>
+          <h3>든 것</h3>
           <table id="groupKinds">
             <tbody></tbody>
           </table>
-          <p class="hint">W로 끌어 함께 옮기고(0.5 m 격자, Shift 자유), E로 묶음 가운데를 기준으로 돌리고(15도씩, 네모 모양이 들면 90도씩), R로 되는 것의 크기를 바꿉니다. 화살표 0.5 m(Shift 5 m) 밀기, Delete 지우기, Ctrl+C 복사, Ctrl+Z는 한 번에 되돌립니다. Shift+누르기로 넣고 빼고 Esc로 풉니다.</p>
+          <p class="hint">값이 다른 칸은 —로 보이고, 고치면 모두에 들어갑니다(+=2처럼 쓰면 저마다의 값에). 기즈모: W로 함께 옮기고(0.5 m 격자, Shift 자유), E의 Y 고리로 묶음 가운데를 기준으로 돌리고(15도씩, 네모 모양이 들면 90도씩), R로 되는 것의 크기를 바꿉니다. 높이(Y), X·Z 돌리기, 키(Y 크기)는 오브젝트만 바뀝니다. 화살표 0.5 m(Shift 5 m) 밀기, Delete 지우기, Ctrl+C 복사, Ctrl+Z는 한 번에 되돌립니다. Shift+누르기로 넣고 빼고 Esc로 풉니다.</p>
           <button id="groupDelete" type="button">묶음 지우기</button>
         </div>
       </section>
@@ -162,7 +157,7 @@
         <div class="actions">
           <button id="signalTool" type="button">T 신호등 놓기</button>
         </div>
-        <p class="hint">T로 켜고(또는 서랍의 신호등을 끌어) 횡단보도 가까이를 누르면 그 횡단보도의 기둥 자리에 붙고 방향이 맞춰집니다. 횡단보도가 없는 차도 위를 누르면 그 차도를 가로지르는 횡단보도를 함께 놓습니다(Q, W나 Esc로 끝). 놓은 신호등은 끌면 가까운 횡단보도의 기둥 자리로 옮겨 붙고(Shift는 그 자리 그대로), . 과 , 로 90도씩 돌리고(E로 끌면 15도씩), Delete로 지웁니다. 고르면 위 "고른 것"에서 신호 시간을 정합니다.</p>
+        <p class="hint">T로 켜고(또는 서랍의 신호등을 끌어) 횡단보도 가까이를 누르면 그 횡단보도의 기둥 자리에 붙고 방향이 맞춰집니다. 횡단보도가 없는 차도 위를 누르면 그 차도를 가로지르는 횡단보도를 함께 놓습니다(Q, W나 Esc로 끝). 놓은 신호등은 끌면 가까운 횡단보도의 기둥 자리로 옮겨 붙고(Shift는 그 자리 그대로), . 과 , 로 90도씩 돌리고(E로 끌면 15도씩), Delete로 지웁니다. 고르면 위 "속성"에서 신호 시간을 정합니다.</p>
       </section>
       <section>
         <h2>가져오기</h2>
@@ -191,7 +186,7 @@
       </section>
       <section>
         <h2>조작</h2>
-        <p class="hint">Q 고르기(V도), W 옮기기, E 돌리기, R 크기<br />빈 곳 왼쪽 끌기: 사각형 안의 것 모두 고르기, Shift+누르기: 넣고 빼기, Ctrl+A: 보이는 것 모두, Esc: 풀기<br />W에서 고른 것을 끌면 옮기기(0.5 m 격자, Shift는 자유). 묶음은 함께<br />화살표: 0.5 m 밀기(Shift 5 m), . , : 돌리기, [ ]: 오브젝트 크기, Delete: 지우기<br />Ctrl+C / Ctrl+V: 복사·붙이기, Ctrl+Z: 되돌리기, Ctrl+S: 저장<br />F: 고른 것으로 화면 맞추기(없으면 마우스 자리로), G: 그 자리를 게임에서 보기(순간이동)<br />휠: 마우스 자리로 확대<br />오른쪽 끌기, 스페이스+끌기: 화면 이동<br />3D에서 가운데 끌기, Alt+끌기: 돌려 보기<br />바닥 구역은 한 번 고른 뒤 끕니다.</p>
+        <p class="hint">Q 손(V도): 왼쪽 끌기 화면 이동, 누르기 고르기. W 옮기기, E 돌리기, R 크기<br />기즈모(고른 것 위의 손잡이, 빨강 X, 초록 Y, 파랑 Z): 손잡이를 끌면 그 축만. 격자 붙임(0.5 m, 15도, 0.1)이 기본이고 Shift는 자유, Ctrl(Cmd)은 붙임<br />X: 기즈모 축 Global/Local<br />빈 곳 왼쪽 끌기: 사각형 안의 것 모두 고르기, Shift+누르기: 넣고 빼기, Ctrl+A: 보이는 것 모두, Esc: 풀기<br />W에서 고른 것을 직접 끌면 땅 위로 옮기기(0.5 m 격자, Shift는 자유). 묶음은 함께<br />속성 칸 이름 글자(X 등)를 좌우로 끌면 값이 바뀝니다(Shift 느리게)<br />화살표: 0.5 m 밀기(Shift 5 m), . , : 돌리기, [ ]: 오브젝트 크기, Delete: 지우기<br />Ctrl+C / Ctrl+V: 복사·붙이기, Ctrl+Z: 되돌리기, Ctrl+S: 저장<br />F: 고른 것으로 화면 맞추기(없으면 마우스 자리로), G: 그 자리를 게임에서 보기(순간이동)<br />휠: 마우스 자리로 확대<br />오른쪽 끌기, 스페이스+끌기: 화면 이동<br />3D에서 가운데 끌기, Alt+끌기: 돌려 보기<br />바닥 구역은 한 번 고른 뒤 끕니다.</p>
       </section>
       <footer>
         <p id="warnings"></p>
