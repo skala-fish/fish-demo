@@ -1,0 +1,1 @@
+{"version":1,"ground":[{"uid":"g_o10rc2","kind":"path","rect":{"x0":-96.5,"x1":-64.5,"z0":219.5,"z1":223.5},"whole":{"x0":-112.5,"x1":-8.5,"z0":219.5,"z1":224.5},"layer":37}],"props":[{"uid":"p_d6lk43","kind":"lamp","x":-92,"z":217},{"uid":"p_kma1gw","kind":"pine","x":-95,"z":215}],"objects":[{"uid":"o_sye669","id":"winter_tree","x":-75,"z":215,"rot":0,"scale":1.3}]}

@@ -1,0 +1,1 @@
+{"version":1,"ground":[{"uid":"g_b4hv32","kind":"building","rect":{"x0":246,"x1":255.5,"z0":47.5,"z1":56.5},"whole":{"x0":246,"x1":256,"z0":47.5,"z1":56.5},"layer":177}],"buildings":[{"uid":"b_nxu69a","role":"shop","name":"국밥","x":251,"z":52,"w":10,"d":9,"awning":"teal","door":251,"floors":1,"roof":"navy","wall":"beige"}]}
