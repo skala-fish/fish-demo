@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>맵 편집기</title>
     <link rel="icon" type="image/svg+xml" href="/fish-demo/favicon.svg" />
-    <script type="module" crossorigin src="/fish-demo/assets/editor-zFVLqi4T.js"></script>
-    <link rel="modulepreload" crossorigin href="/fish-demo/assets/compose-CRqAn22f.js">
-    <link rel="stylesheet" crossorigin href="/fish-demo/assets/editor-C9aZzUIb.css">
+    <script type="module" crossorigin src="/fish-demo/assets/editor-vIpDgCZb.js"></script>
+    <link rel="modulepreload" crossorigin href="/fish-demo/assets/signals-D-rIJiBS.js">
+    <link rel="stylesheet" crossorigin href="/fish-demo/assets/editor-qqLDPzpD.css">
   </head>
   <body>
     <header>
@@ -58,6 +58,15 @@
           <label id="scaleRow">크기<input id="scale" type="number" step="0.1" min="0.2" max="5" /></label>
           <label id="kindRow">바닥<select id="zoneKind"></select></label>
           <label id="tierRow">등급<select id="lotTier"></select></label>
+          <div id="signalRows" hidden>
+            <p class="hint">신호 시간(초). 비우면 기본값이고, 이 횡단보도의 신호등이 같이 씁니다.</p>
+            <label>초록<input id="sigGreen" type="number" step="0.5" /></label>
+            <label>노랑<input id="sigYellow" type="number" step="0.5" /></label>
+            <label>빨강<input id="sigRed" type="number" step="0.5" /></label>
+            <label>깜빡임<input id="sigFlash" type="number" step="0.5" /></label>
+            <label>어긋남<input id="sigOffset" type="number" step="0.5" /></label>
+            <p id="signalCycle" class="hint"></p>
+          </div>
           <button id="delete" type="button">지우기</button>
         </div>
       </section>
@@ -113,6 +122,13 @@
           <tbody></tbody>
         </table>
         <p class="hint">L로 켜고 2D나 3D 맵을 누르면 고른 등급의 집터가 놓입니다(V나 Esc로 끝). 놓은 집터는 끌어 옮기고, R로 90도씩 돌리고(문 표시가 앞), Delete로 지웁니다. <span id="lotSaveHint">저장하면 세계관의 집터 파일(통합은 src/config/houses/lots.json)에 씁니다.</span></p>
+      </section>
+      <section id="signalSection" hidden>
+        <h2>신호등</h2>
+        <div class="actions">
+          <button id="signalTool" type="button">T 신호등 놓기</button>
+        </div>
+        <p class="hint">T로 켜고(또는 서랍의 신호등을 끌어) 횡단보도 가까이를 누르면 그 횡단보도의 기둥 자리에 붙고 방향이 맞춰집니다. 횡단보도가 없는 차도 위를 누르면 그 차도를 가로지르는 횡단보도를 함께 놓습니다(V나 Esc로 끝). 놓은 신호등은 끌면 가까운 횡단보도의 기둥 자리로 옮겨 붙고(Shift는 그 자리 그대로), R로 90도씩 돌리고, Delete로 지웁니다. 고르면 위 "고른 것"에서 신호 시간을 정합니다.</p>
       </section>
       <section>
         <h2>가져오기</h2>
