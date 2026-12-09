@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>맵 편집기</title>
     <link rel="icon" type="image/svg+xml" href="/fish-demo/favicon.svg" />
-    <script type="module" crossorigin src="/fish-demo/assets/editor-BvbTkvta.js"></script>
-    <link rel="modulepreload" crossorigin href="/fish-demo/assets/signals-Eh27DLMg.js">
-    <link rel="stylesheet" crossorigin href="/fish-demo/assets/editor-qqLDPzpD.css">
+    <script type="module" crossorigin src="/fish-demo/assets/editor-BjFHAFmf.js"></script>
+    <link rel="modulepreload" crossorigin href="/fish-demo/assets/signals-DQHt0vkr.js">
+    <link rel="stylesheet" crossorigin href="/fish-demo/assets/editor-307Fn1Bf.css">
   </head>
   <body>
     <header>
@@ -111,6 +111,24 @@
         <div id="regions"></div>
         <button id="addRegion" type="button">보이는 곳을 새 동네로</button>
         <p class="hint">노란 점선 안에 사장이 있으면 그 동네의 손님과 행인이 돕니다.</p>
+      </section>
+      <section id="roadSection" hidden>
+        <h2>길 붓</h2>
+        <label>종류<select id="roadKind"></select></label>
+        <label>폭<input id="roadWidth" type="number" step="1" /></label>
+        <label id="roadWalkRow">보도<input id="roadWalk" type="number" step="1" /></label>
+        <div class="actions" id="roadModes">
+          <button type="button" data-mode="paint">B 칠하기</button>
+          <button type="button" data-mode="erase">지우기</button>
+          <button type="button" data-mode="cross">건널목</button>
+          <button type="button" data-mode="car">차길</button>
+        </div>
+        <p id="roadPitch" class="hint"></p>
+        <table id="carRoads">
+          <caption>차가 다니는 길 (동서 방향, world.json)</caption>
+          <tbody></tbody>
+        </table>
+        <p class="hint">칠하기: 2D나 3D 맵을 끌면 격자 칸마다 길이 놓이고 이웃 칸에 맞춰 이어집니다. 차도는 보도, 차선, 갈림길 건널목이 저절로 생깁니다. 기존 길 쪽으로 끝나면 그 길까지 잇습니다. 지우기: 끌어 지나간 칸을 지웁니다. 건널목: 곧은 차도 칸을 눌러 켜고 끕니다. 차길: 동서로 이어진 차도 칸을 눌러 차가 다니는 길로 넣고 뺍니다. V나 Esc로 끝. 3D는 떼면 다시 그립니다.</p>
       </section>
       <section id="lotSection" hidden>
         <h2>집터</h2>
