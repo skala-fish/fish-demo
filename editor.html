@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>맵 편집기</title>
+    <link rel="icon" type="image/svg+xml" href="/fish-demo/favicon.svg" />
+    <script type="module" crossorigin src="/fish-demo/assets/editor-DvQ-RZPX.js"></script>
+    <link rel="modulepreload" crossorigin href="/fish-demo/assets/compose-CRqAn22f.js">
+    <link rel="stylesheet" crossorigin href="/fish-demo/assets/editor-8QTsHAjR.css">
+  </head>
+  <body>
+    <header>
+      <h1>맵 편집기</h1>
+      <select id="title" aria-label="맵"></select>
+      <nav aria-label="도구">
+        <button id="select" type="button" class="on">V 고르기</button>
+      </nav>
+      <nav id="views" aria-label="화면">
+        <button type="button" data-view="both" class="on">나란히</button>
+        <button type="button" data-view="2d">2D</button>
+        <button type="button" data-view="3d">3D</button>
+      </nav>
+      <span id="dirty"></span>
+      <span id="cursor"></span>
+      <button id="play" type="button">게임 열기</button>
+    </header>
+    <main>
+      <div id="panes">
+        <div id="pane2d"><canvas id="map"></canvas></div>
+        <div id="pane3d"><canvas id="preview"></canvas></div>
+      </div>
+      <div id="legend"></div>
+    </main>
+    <aside>
+      <section>
+        <h2>오브젝트 서랍</h2>
+        <div id="drawer"></div>
+      </section>
+      <section>
+        <h2>고른 것</h2>
+        <p id="none" class="hint">캔버스에서 고르면 여기에 값이 나옵니다.</p>
+        <div id="detail" hidden>
+          <dl>
+            <dt>종류</dt>
+            <dd id="type"></dd>
+            <dt>이름</dt>
+            <dd id="name"></dd>
+          </dl>
+          <label>x<input id="x" type="number" step="0.5" /></label>
+          <label>z<input id="z" type="number" step="0.5" /></label>
+          <label>w<input id="w" type="number" step="0.5" /></label>
+          <label>d<input id="d" type="number" step="0.5" /></label>
+          <label>rot<input id="rot" type="number" step="15" /></label>
+          <label id="scaleRow">크기<input id="scale" type="number" step="0.1" min="0.2" max="5" /></label>
+          <label id="kindRow">바닥<select id="zoneKind"></select></label>
+          <label id="tierRow">등급<select id="lotTier"></select></label>
+          <button id="delete" type="button">지우기</button>
+        </div>
+      </section>
+      <section id="demoSection" hidden>
+        <h2>이 브라우저에 저장</h2>
+        <p class="hint">QA 데모에는 서버가 없어 [브라우저에 저장]은 이 브라우저에만 둡니다. 저장소 파일은 바뀌지 않습니다.</p>
+        <div class="actions">
+          <button id="download" type="button">파일로 내려받기</button>
+          <button id="upload" type="button">파일 불러오기</button>
+          <button id="reset" type="button">원래대로</button>
+        </div>
+        <input id="editsFile" type="file" accept=".json,application/json" hidden />
+        <p class="hint">내려받은 map-edits.json은 저장소에서 node scripts/apply-map-edits.mjs map-edits.json 으로 넣습니다. 불러오기는 이 브라우저의 편집을 그 파일로 바꿉니다. 원래대로는 이 브라우저의 편집을 모두 지웁니다.<br />[게임 열기]는 저장한 편집을 얹은 게임(?dev=1&amp;edits=1)을 엽니다.</p>
+      </section>
+      <section id="worldDemoNote" hidden>
+        <h2>세계관</h2>
+        <p class="hint">세계관 값 고치기와 새 세계관 만들기는 저장소 파일을 만들어야 해서 개발 서버(npm run dev)의 편집기에서만 됩니다.</p>
+      </section>
+      <section id="worldSection" class="spec" hidden>
+        <h2>세계관</h2>
+        <div id="worldSpec"></div>
+        <div class="actions">
+          <button id="saveSpec" type="button">세계관 저장</button>
+        </div>
+        <p id="worldFile" class="hint"></p>
+        <p class="hint">값 배수는 붕어빵 값에 곱하고, 집값은 집터 등급마다의 값(원)입니다. 문화 규칙은 해외 세계관만 적습니다.</p>
+      </section>
+      <section id="newWorldSection" class="spec" hidden>
+        <h2>새 세계관</h2>
+        <div id="newWorld"></div>
+        <label>시작<select id="newWorldStart">
+            <option value="empty">빈 땅</option>
+            <option value="copy">보이는 곳 복사</option>
+          </select></label>
+        <div class="actions">
+          <button id="createWorld" type="button">만들기</button>
+        </div>
+        <p class="hint">src/config/worlds/&lt;id&gt;.ts와 맵 자료 폴더 src/world/&lt;id&gt;/(world.json, chunks, lots.json)를 만들고 그 세계관을 엽니다. 보이는 곳 복사는 2D 화면에 걸친 저장된 칸 파일과 동네 범위, 길, 집터를 옮깁니다. 빈 땅은 시작 동네 하나뿐이라 시작 자리, 집, 차고를 놓아야 게임이 열립니다.</p>
+      </section>
+      <section id="regionSection" hidden>
+        <h2>동네 범위</h2>
+        <div id="regions"></div>
+        <button id="addRegion" type="button">보이는 곳을 새 동네로</button>
+        <p class="hint">노란 점선 안에 사장이 있으면 그 동네의 손님과 행인이 돕니다.</p>
+      </section>
+      <section id="lotSection" hidden>
+        <h2>집터</h2>
+        <label>등급<select id="lotNewTier"></select></label>
+        <div class="actions">
+          <button id="lotTool" type="button">L 집터 놓기</button>
+        </div>
+        <table id="lotCounts">
+          <tbody></tbody>
+        </table>
+        <p class="hint">L로 켜고 2D나 3D 맵을 누르면 고른 등급의 집터가 놓입니다(V나 Esc로 끝). 놓은 집터는 끌어 옮기고, R로 90도씩 돌리고(문 표시가 앞), Delete로 지웁니다. <span id="lotSaveHint">저장하면 세계관의 집터 파일(통합은 src/config/houses/lots.json)에 씁니다.</span></p>
+      </section>
+      <section>
+        <h2>가져오기</h2>
+        <label>맵
+          <select id="importSource">
+            <option value="town">고양이 마을</option>
+            <option value="dalldongne">고갯마루 골목</option>
+            <option value="file">JSON 파일</option>
+          </select>
+        </label>
+        <input id="importFile" type="file" accept=".json,application/json" hidden />
+        <div class="actions">
+          <button id="import" type="button">가져오기</button>
+          <button id="area" type="button">영역 고르기</button>
+        </div>
+        <p class="hint">가져온 것이 마우스를 따라옵니다. 맵을 눌러 놓고 Esc로 그만.<br />영역을 끌어 고르면 복사됩니다. Ctrl+C: 고른 것 복사, Ctrl+V: 마우스 자리에 붙이기(다른 맵에서도).</p>
+      </section>
+      <section>
+        <h2>소품 놓기</h2>
+        <label>종류
+          <select id="add">
+            <option value="">놓지 않음</option>
+          </select>
+        </label>
+        <p class="hint">종류를 고르고 캔버스를 누릅니다. Esc로 끝냅니다.</p>
+      </section>
+      <section>
+        <h2>조작</h2>
+        <p class="hint">왼쪽 끌기: 옮기기(0.5 m 격자, Shift는 자유)<br />R: 돌리기(Shift는 거꾸로), [ ]: 오브젝트 크기, Delete: 지우기<br />Ctrl+Z: 되돌리기, Ctrl+S: 저장<br />휠: 마우스 자리로 확대<br />오른쪽 끌기, 스페이스+끌기: 화면 이동<br />3D에서 가운데 끌기, Alt+끌기: 돌려 보기<br />바닥 구역은 한 번 고른 뒤 끕니다.</p>
+      </section>
+      <footer>
+        <p id="warnings"></p>
+        <p id="status"></p>
+        <button id="save" type="button" class="primary">저장</button>
+        <button id="undo" type="button">되돌리기</button>
+      </footer>
+    </aside>
+  </body>
+</html>
