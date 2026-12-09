@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>맵 편집기</title>
     <link rel="icon" type="image/svg+xml" href="/fish-demo/favicon.svg" />
-    <script type="module" crossorigin src="/fish-demo/assets/editor-DQxrh9M-.js"></script>
-    <link rel="modulepreload" crossorigin href="/fish-demo/assets/editorLink-gB8KVhhU.js">
-    <link rel="stylesheet" crossorigin href="/fish-demo/assets/editor-B8yGsWAe.css">
+    <script type="module" crossorigin src="/fish-demo/assets/editor-RUevxx_m.js"></script>
+    <link rel="modulepreload" crossorigin href="/fish-demo/assets/editorLink-B74vffpG.js">
+    <link rel="stylesheet" crossorigin href="/fish-demo/assets/editor-OxFR4HjC.css">
   </head>
   <body>
     <header>
@@ -25,6 +25,7 @@
         <button type="button" data-view="2d">2D</button>
         <button type="button" data-view="3d">3D</button>
       </nav>
+      <button id="wire" type="button" title="Z: 3D 와이어프레임을 끔, 선택한 것만, 전체로 돌립니다. 전체는 오브젝트·건물·소품만(지형·바닥 뺌), 삼각형 200만 넘으면 저절로 꺼집니다">Z 와이어: 끔</button>
       <span id="dirty"></span>
       <span id="cursor"></span>
       <button id="play" type="button" title="게임 탭을 엽니다. G: 고른 것(없으면 마우스 자리)을 게임에서 보기">게임 열기</button>
@@ -33,7 +34,15 @@
       <div id="panes">
         <div id="pane2d"><canvas id="map"></canvas></div>
         <div id="paneSplit" class="split"></div>
-        <div id="pane3d"><canvas id="preview"></canvas></div>
+        <div id="pane3d">
+          <canvas id="preview"></canvas>
+          <div id="stats3d">
+            <h3>장면 전체</h3>
+            <dl id="statScene"></dl>
+            <h3>선택</h3>
+            <dl id="statPick"></dl>
+          </div>
+        </div>
       </div>
       <div id="legend"></div>
     </main>
@@ -52,7 +61,7 @@
           <span id="type"></span>
         </div>
         <div id="modelPart" class="ins-part" hidden>
-          <h3 id="modelTitle">모형</h3>
+          <h3 id="modelTitle">모형 통계</h3>
           <dl id="modelFacts"></dl>
         </div>
         <div id="transform" class="ins-part" hidden></div>
