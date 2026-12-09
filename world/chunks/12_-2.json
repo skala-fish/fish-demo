@@ -1,1 +1,1 @@
-{"version":1,"objects":[{"uid":"o_j2lzyd","id":"office_tower","x":404,"z":-44,"rot":0,"scale":1.2}]}
+{"version":1,"ground":[{"uid":"g_3q51sy","kind":"plaza","rect":{"x0":399.5,"x1":415.5,"z0":-37.5,"z1":-32.5},"whole":{"x0":399.5,"x1":422.5,"z0":-37.5,"z1":5.5},"layer":222}]}

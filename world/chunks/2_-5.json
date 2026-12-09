@@ -1,1 +1,1 @@
-{"version":1,"objects":[{"uid":"o_al53j7","id":"cat_house","x":77,"z":-142,"rot":0,"scale":1},{"uid":"o_bz3402","id":"snowman","x":73,"z":-144,"rot":0,"scale":1}]}
+{"version":1,"ground":[{"uid":"g_gl4jku","kind":"water","rect":{"x0":63.5,"x1":95.5,"z0":-152,"z1":-128.5},"whole":{"x0":-80,"x1":226,"z0":-152,"z1":-116},"layer":10}]}

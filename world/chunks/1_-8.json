@@ -1,1 +1,1 @@
-{"version":1,"ground":[{"uid":"g_u3zahi","kind":"water","rect":{"x0":31.5,"x1":63.5,"z0":-239,"z1":-224.5},"whole":{"x0":-80,"x1":106,"z0":-239,"z1":-203},"layer":4}]}
+{"version":1,"walls":[{"uid":"f_3knti7","kind":"hedge","rect":{"x0":59,"x1":66,"z0":-247,"z1":-246.2},"color":"grass","height":0.9}],"props":[{"uid":"p_3hggi6","kind":"tree","x":40,"z":-227},{"uid":"p_4bf9l3","kind":"tree","x":41,"z":-249}],"objects":[{"uid":"o_5j2tev","id":"winter_tree","x":34,"z":-249,"rot":165,"scale":1.3},{"uid":"o_w4rk66","id":"topiary","x":62,"z":-249,"rot":0,"scale":1}]}

@@ -1,1 +1,1 @@
-{"version":1,"objects":[{"uid":"o_wux2lh","id":"villa","x":400,"z":90,"rot":0,"scale":1.2}]}
+{"version":1,"ground":[{"uid":"g_ez8l4c","kind":"plaza","rect":{"x0":383.5,"x1":415.5,"z0":63.5,"z1":95.5},"whole":{"x0":376.5,"x1":422.5,"z0":5.5,"z1":96.5},"layer":221}],"objects":[{"uid":"o_7u0mi8","id":"traffic_cone","x":404,"z":86,"rot":0,"scale":1},{"uid":"o_840877","id":"traffic_cone","x":408,"z":88,"rot":0,"scale":1}]}

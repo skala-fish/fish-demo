@@ -1,1 +1,1 @@
-{"version":1,"objects":[{"uid":"o_bf3wm4","id":"snowman","x":-102,"z":-124,"rot":0,"scale":1},{"uid":"o_c92pp1","id":"cat_house","x":-98,"z":-122,"rot":0,"scale":1}]}
+{"version":1,"ground":[{"uid":"g_nuvjkh","kind":"grass","rect":{"x0":-128.5,"x1":-96.5,"z0":-106,"z1":-96.5},"whole":{"x0":-172,"x1":-32,"z0":-106,"z1":-52},"layer":5,"poly":[{"x":-172,"z":-104},{"x":-52,"z":-106},{"x":-32,"z":-56},{"x":-172,"z":-52}]}],"objects":[{"uid":"o_y22izv","id":"pine_tree","x":-106,"z":-99,"rot":150,"scale":1.2}]}
