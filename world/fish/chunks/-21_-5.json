@@ -1,0 +1,1 @@
+{"version":1,"ground":[{"uid":"g_16n3xk","kind":"grass","rect":{"x0":-672.5,"x1":-640.5,"z0":-160.5,"z1":-128.5},"layer":1370},{"uid":"g_189fxj","kind":"sidewalk","rect":{"x0":-672.5,"x1":-640.5,"z0":-129.5,"z1":-128.5},"whole":{"x0":-750,"x1":500,"z0":-129.5,"z1":-110.5},"layer":6250}],"objects":[{"uid":"o_rftiat","id":"rc_balloon_cart","x":-645.5,"z":-155.4,"rot":2,"scale":1}]}

@@ -1,0 +1,1 @@
+{"version":1,"ground":[{"uid":"g_189fxj","kind":"sidewalk","rect":{"x0":-32.5,"x1":-0.5,"z0":-129.5,"z1":-128.5},"whole":{"x0":-750,"x1":500,"z0":-129.5,"z1":-110.5},"layer":6250},{"uid":"g_2a0e3u","kind":"grass","rect":{"x0":-32.5,"x1":-0.5,"z0":-160.5,"z1":-128.5},"layer":1390}],"objects":[{"uid":"o_p7tj92","id":"np_water_jar","x":-32.1,"z":-141.9,"rot":0,"scale":1}]}

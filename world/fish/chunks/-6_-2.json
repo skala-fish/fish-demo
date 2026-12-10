@@ -1,0 +1,1 @@
+{"version":1,"ground":[{"uid":"g_0lz334","kind":"grass","rect":{"x0":-192.5,"x1":-160.5,"z0":-64.5,"z1":-32.5},"layer":1604}],"objects":[{"uid":"o_w03sc3","id":"traffic_light","x":-164.2,"z":-64,"rot":0,"scale":1},{"uid":"o_wa3e12","id":"rc_stone_stairs","x":-167.6,"z":-64.4,"rot":2,"scale":1}]}

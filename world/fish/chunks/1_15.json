@@ -1,0 +1,1 @@
+{"version":1,"ground":[{"uid":"g_1r1ktp","kind":"plaza","rect":{"x0":37,"x1":43,"z0":479.5,"z1":511.5},"whole":{"x0":37,"x1":43,"z0":285,"z1":565},"layer":4791},{"uid":"g_li1ycs","kind":"brick","rect":{"x0":31.5,"x1":63.5,"z0":479.5,"z1":511.5},"layer":4134}],"spots":[{"uid":"s_h79dpa","type":"stop","place":"bus","x":49,"z":508,"heading":3.141592653589793,"pose":"stand"}]}

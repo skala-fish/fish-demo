@@ -1,0 +1,1 @@
+{"version":1,"ground":[{"uid":"g_4ke9r5","kind":"sidewalk","rect":{"x0":-64.5,"x1":-32.5,"z0":125.5,"z1":127.5},"whole":{"x0":-185.2,"x1":1.5,"z0":125.5,"z1":134.5},"layer":6232},{"uid":"g_y6l81z","kind":"grass","rect":{"x0":-64.5,"x1":-32.5,"z0":95.5,"z1":127.5},"layer":1972}],"objects":[{"uid":"o_eqsj8q","id":"street_lamp","x":-59.2,"z":124.9,"rot":0,"scale":1}]}
