@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>냥붕 — 고양이 마을 붕어빵</title>
     <link rel="icon" type="image/svg+xml" href="/fish-demo/favicon.svg" />
-    <!-- 로딩 화면: JS를 받기 전부터 보인다. 바탕은 처음 화면 키 아트의 하늘색, 로고는 Jua 글꼴 글자(처음 화면의 로고와 같은 글자, src/ui/skin/title.css) -->
-    <link rel="preload" href="/fish-demo/fonts/Jua-korean-400.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- 로딩 화면: JS를 받기 전부터 보인다. 바탕은 처음 화면 키 아트의 하늘색, 로고는 public/assets/ui/logo.webp(scripts/build-ui-art.mjs) -->
     <!-- 로딩 실패 표시: JS 묶음을 못 받거나(404), 시작하다 오류가 나거나(WebGL 등),
          30초 동안 진행이 없으면 같은 글을 띄운다. 게임 JS가 뜨기 전에도 돌아야 해서 여기에 둔다 -->
     <script>
@@ -30,15 +29,8 @@
           document.addEventListener("DOMContentLoaded", function () {
             var note = document.getElementById("loading-note");
             if (note) note.textContent = "Loading Cat Village";
-            var logo = document.querySelector("#loading .logo");
-            if (logo) {
-              logo.setAttribute("aria-label", "Nyangbung");
-              var word = logo.querySelector(".logo-text");
-              if (word) {
-                word.textContent = "Nyangbung";
-                word.setAttribute("data-text", "Nyangbung");
-              }
-            }
+            var logo = document.querySelector("#loading img");
+            if (logo) logo.setAttribute("alt", "Nyangbung");
           });
         }
         var stallMs = 30000;
@@ -99,9 +91,6 @@
       })();
     </script>
     <style>
-      /* 로고 글꼴(Jua 400, SIL OFL 1.1): 로고 글자가 시스템 글꼴로 한 번 비치지 않게 block. 영문은 라틴 파일 */
-      @font-face { font-family: "Jua"; font-weight: 400; font-display: block; src: url("/fish-demo/fonts/Jua-korean-400.woff2") format("woff2"); }
-      @font-face { font-family: "Jua"; font-weight: 400; font-display: block; src: url("/fish-demo/fonts/Jua-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F; }
       /* 로딩 화면용 토큰: src/ui/ds/tokens.css의 같은 이름과 같은 값이다(그 파일은 JS 묶음과 함께 와서 로딩 화면은 값을 직접 가진다) */
       :root {
         --night: #1d2145;
@@ -144,44 +133,18 @@
         opacity: 0;
         pointer-events: none;
       }
-      /* 로고: Jua 글자 한 줄. 크림에서 호박으로 가는 면 + 짙은 갈색 윤곽 + 아래로 어긋난 짙은 면(입체). 못 쓰는 WebView는 호박 단색 + 입체만 */
+      #loading .title {
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: 2px;
+      }
+      /* 로고 그림(public/assets/ui/logo.webp). 못 받으면 alt 글자가 보인다 */
       #loading .logo {
         display: block;
+        box-sizing: content-box;
+        width: min(300px, 62vw);
+        height: auto;
         margin-bottom: 4px;
-        font-family: "Jua", "Pretendard", system-ui, sans-serif;
-        font-size: min(96px, 22vw);
-        font-weight: 400;
-        line-height: 1.2;
-        white-space: nowrap;
-      }
-      #loading .logo-text {
-        position: relative;
-        display: inline-block;
-        isolation: isolate;
-        color: var(--accent-hi);
-      }
-      #loading .logo-text::before {
-        content: attr(data-text);
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        transform: translateY(6px);
-        color: var(--btn-edge);
-      }
-      @supports ((-webkit-background-clip: text) or (background-clip: text)) and (paint-order: stroke fill) {
-        #loading .logo-text {
-          background: linear-gradient(180deg, var(--paper-1) 0%, var(--accent-hi) 55%, var(--accent) 100%);
-          -webkit-background-clip: text;
-          background-clip: text;
-          -webkit-text-fill-color: transparent;
-          -webkit-text-stroke: 6px var(--btn-edge);
-          paint-order: stroke fill;
-        }
-        #loading .logo-text::before {
-          background: none;
-          -webkit-text-fill-color: var(--btn-edge);
-          -webkit-text-stroke: 6px var(--btn-edge);
-        }
       }
       /* 불러오기 막대: 그림자, 둥근 모서리, 테두리 고리 없이 크림 띠 위에 호박색 몫 */
       #loading .track {
@@ -211,13 +174,13 @@
         font-weight: 700;
       }
     </style>
-    <script type="module" crossorigin src="/fish-demo/assets/main-DjiWGT7W.js"></script>
-    <link rel="modulepreload" crossorigin href="/fish-demo/assets/editorLink-DmvXS3s_.js">
-    <link rel="stylesheet" crossorigin href="/fish-demo/assets/main-BrX5JR09.css">
+    <script type="module" crossorigin src="/fish-demo/assets/main-CjlBZdc6.js"></script>
+    <link rel="modulepreload" crossorigin href="/fish-demo/assets/editorLink-CZzWZyjv.js">
+    <link rel="stylesheet" crossorigin href="/fish-demo/assets/main-CD4oYUwV.css">
   </head>
   <body>
     <div id="loading" role="status" aria-live="polite">
-      <div class="logo" role="img" aria-label="냥붕"><span class="logo-text" data-text="냥붕" aria-hidden="true">냥붕</span></div>
+      <img class="logo title" src="/fish-demo/assets/ui/logo.webp" alt="냥붕" width="300" height="229" />
       <div class="track"><i id="loading-fill"></i></div>
       <div id="loading-percent">0%</div>
       <div id="loading-note">고양이 마을을 불러오는 중</div>
