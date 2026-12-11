@@ -1,1 +1,1 @@
-{"version":1,"ground":[{"uid":"g_0ko5ok","kind":"building","rect":{"x0":31.5,"x1":35.8,"z0":40.2,"z1":47.8},"whole":{"x0":26.3,"x1":35.8,"z0":40.2,"z1":47.8},"layer":8037},{"uid":"g_9mm3c0","kind":"plaza","rect":{"x0":31.5,"x1":63.5,"z0":31.5,"z1":63.5},"layer":3863}],"objects":[{"uid":"o_wa13l1","id":"labor_office","x":52.5,"z":57.5,"rot":0,"scale":1.4}]}
+{"version":1,"ground":[{"uid":"g_9mm3c0","kind":"plaza","rect":{"x0":31.5,"x1":63.5,"z0":31.5,"z1":63.5},"layer":3863}],"objects":[{"uid":"o_wa13l1","id":"labor_office","x":52.5,"z":57.5,"rot":0,"scale":1.4}]}
