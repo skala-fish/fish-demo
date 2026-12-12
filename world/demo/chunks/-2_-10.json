@@ -1,0 +1,1 @@
+{"version":1,"objects":[{"uid":"o_demo_loose43","id":"traffic_cone","x":-62.2,"z":-289.86,"rot":270,"scale":1}],"roads":[{"uid":"a_demo-2_-10","rect":{"x0":-64.5,"x1":-32.5,"z0":-320.5,"z1":-288.5},"paths":[{"points":[{"x":-56,"z":-272},{"x":-56,"z":-288}],"style":"road"},{"points":[{"x":-56,"z":-296},{"x":-56,"z":-288}],"style":"road"}]}]}
