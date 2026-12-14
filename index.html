@@ -2,7 +2,48 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
+    <script>(function (id, url) {
+  try {
+    if (!/^https?:$/.test(location.protocol)) return;
+    if (window.__TAURI__ || window.__TAURI_INTERNALS__) return;
+    if (typeof fetch !== "function") return;
+    var key = "ovenfish.freshBuild.v1";
+    var late = false;
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = setTimeout(function () {
+      late = true;
+      if (controller) controller.abort();
+    }, 1500);
+    fetch(url + "?t=" + Date.now(), { cache: "no-store", signal: controller ? controller.signal : undefined })
+      .then(function (res) {
+        return res.ok ? res.json() : null;
+      })
+      .then(function (body) {
+        clearTimeout(timer);
+        if (late) return;
+        var next = body && typeof body.id === "string" ? body.id : "";
+        if (!next || next === id) return;
+        try {
+          if (sessionStorage.getItem(key) === next) return;
+          sessionStorage.setItem(key, next);
+        } catch (e) {
+          return;
+        }
+        var to = new URL(location.href);
+        to.searchParams.set("v", next);
+        location.replace(to.toString());
+      })
+      .catch(function () {
+        clearTimeout(timer);
+      });
+  } catch (e) {}
+})("2f4ea410-20261214T130214Z", "/fish-demo/version.json");</script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!-- 이 문서를 캐시하지 말라는 표시. 브라우저 대부분과 GitHub Pages CDN은 http-equiv 캐시 지시를 무시하고 응답 머리(max-age=600)를 따르므로
+         효과는 제한적이다. 공개 데모가 새 판을 먼저 띄우는 일은 빌드 때 <meta charset> 바로 뒤에 끼우는 판 확인 스크립트가 한다(src/boot/freshBuild.inline.js) -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
     <title>냥붕 — 고양이 마을 붕어빵</title>
     <link rel="icon" type="image/svg+xml" href="/fish-demo/favicon.svg" />
     <!-- 로딩 화면: JS를 받기 전부터 보인다. 바탕은 처음 화면 키 아트의 하늘색, 로고는 public/assets/ui/logo.webp(scripts/build-ui-art.mjs) -->
@@ -174,9 +215,9 @@
         font-weight: 700;
       }
     </style>
-    <script type="module" crossorigin src="/fish-demo/assets/main-DytfqD01.js"></script>
-    <link rel="modulepreload" crossorigin href="/fish-demo/assets/editorLink-DJsWQxNY.js">
-    <link rel="stylesheet" crossorigin href="/fish-demo/assets/main-CoUIhotg.css">
+    <script type="module" crossorigin src="/fish-demo/assets/main-DU6V-eOG.js"></script>
+    <link rel="modulepreload" crossorigin href="/fish-demo/assets/editorLink-DEAkb4GG.js">
+    <link rel="stylesheet" crossorigin href="/fish-demo/assets/main-Ctx8l8eZ.css">
   </head>
   <body>
     <div id="loading" role="status" aria-live="polite">
