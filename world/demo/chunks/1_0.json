@@ -1,0 +1,1 @@
+{"version":1,"roads":[{"uid":"a_demo1_0","rect":{"x0":31.5,"x1":63.5,"z0":-0.5,"z1":31.5},"paths":[{"points":[{"x":80,"z":40},{"x":64,"z":40}],"style":"road"},{"points":[{"x":64,"z":40},{"x":48,"z":40}],"style":"road"},{"points":[{"x":48,"z":40},{"x":32,"z":40}],"style":"road"},{"points":[{"x":32,"z":40},{"x":16,"z":40}],"style":"road"}]}]}
