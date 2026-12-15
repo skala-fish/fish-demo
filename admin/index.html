@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <script>(function (id, url) {
+  try {
+    if (!/^https?:$/.test(location.protocol)) return;
+    if (window.__TAURI__ || window.__TAURI_INTERNALS__) return;
+    if (typeof fetch !== "function") return;
+    var key = "ovenfish.freshBuild.v1";
+    var late = false;
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = setTimeout(function () {
+      late = true;
+      if (controller) controller.abort();
+    }, 1500);
+    fetch(url + "?t=" + Date.now(), { cache: "no-store", signal: controller ? controller.signal : undefined })
+      .then(function (res) {
+        return res.ok ? res.json() : null;
+      })
+      .then(function (body) {
+        clearTimeout(timer);
+        if (late) return;
+        var next = body && typeof body.id === "string" ? body.id : "";
+        if (!next || next === id) return;
+        try {
+          if (sessionStorage.getItem(key) === next) return;
+          sessionStorage.setItem(key, next);
+        } catch (e) {
+          return;
+        }
+        var to = new URL(location.href);
+        to.searchParams.set("v", next);
+        location.replace(to.toString());
+      })
+      .catch(function () {
+        clearTimeout(timer);
+      });
+  } catch (e) {}
+})("7fd84767-20261215T030317Z", "/fish-demo/version.json");</script>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>냥붕 운영 지표</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="냥붕: 겨울 붕어빵 노점" />
+    <meta property="og:description" content="눈 내리는 고양이 마을에서 붕어빵 수레를 끌고 장사해 빚을 갚는 3D 노점 게임" />
+    <meta property="og:image" content="https://nyang.minkyulabs.com/fish-demo/assets/ui/og-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://nyang.minkyulabs.com/fish-demo/" />
+    <meta name="description" content="눈 내리는 고양이 마을에서 붕어빵 수레를 끌고 장사해 빚을 갚는 3D 노점 게임" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <script type="module" crossorigin src="/fish-demo/assets/admin-CcY5l3bJ.js"></script>
+    <link rel="modulepreload" crossorigin href="/fish-demo/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="stylesheet" crossorigin href="/fish-demo/assets/admin-DNyADlMt.css">
+  </head>
+  <body>
+    <div id="admin-app"></div>
+  </body>
+</html>
